@@ -2,14 +2,14 @@
 
 namespace GHLearning.EasyUnitOfWork;
 
-public interface IUnitOfWork
+public interface IUnitOfWork : IDisposable
 {
-    IDbConnection Connection { get; }
-    IDbTransaction? Transaction { get; }
-    void BeginTransaction();
-    Task BeginTransactionAsync(CancellationToken cancellationToken = default);
-    void Commit();
-    Task CommitAsync(CancellationToken cancellationToken = default);
-    void Rollback();
-    Task RollbackAsync(CancellationToken cancellationToken = default);
+	IDbConnection Connection { get; }
+	IDbTransaction? Transaction { get; }
+	void BeginTransaction();
+	Task BeginTransactionAsync(CancellationToken cancellationToken = default);
+	void Commit();
+	Task CommitAsync(CancellationToken cancellationToken = default);
+	void Rollback();
+	Task RollbackAsync(CancellationToken cancellationToken = default);
 }

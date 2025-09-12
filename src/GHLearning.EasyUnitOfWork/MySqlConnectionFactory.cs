@@ -5,8 +5,7 @@ using System.Data;
 namespace GHLearning.EasyUnitOfWork;
 
 internal sealed class MySqlConnectionFactory(
-    IOptions<MySqlConnectionOptions> options) : IMySqlConnectionFactory
+	IOptions<MySqlConnectionOptions> options) : IMySqlConnectionFactory
 {
-    private MySqlConnectionOptions _options { get; } = options.Value;
-    public IDbConnection Connection => new MySqlConnection(_options.ConnectionString);
+	public IDbConnection Connection => new MySqlConnection(options.Value.ConnectionString);
 }
