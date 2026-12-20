@@ -1,18 +1,53 @@
-# GHLearning-EasyUnitOfWork
+# ghlearning-easyunitofwork
 
-[![.NET](https://github.com/gordon-hung/GHLearning-EasyUnitOfWork/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/GHLearning-EasyUnitOfWork/actions/workflows/dotnet.yml)
+[![.NET](https://github.com/gordon-hung/ghlearning-easyunitofwork/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easyunitofwork/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easyunitofwork)
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/GHLearning-EasyUnitOfWork)
+**English** | [繁體中文](README.zh-TW.md)
 
-Unit of Work is the concept related to the effective implementation of the Repository Pattern. To understand this concept in better it is important to understand the concept of the Repository Pattern. We will not get into the details of the Repository Pattern in this discussion. But a small idea of this concept is necessary to proceed further.
+A Web API that implements the **Unit of Work** pattern on top of the Repository pattern with **Dapper** and **MySQL**. The `Todos` sample includes an update that is rolled back to show how one unit of work commits or rolls back several operations together.
 
-## The Repository Pattern
+Unit of Work is closely related to an effective implementation of the Repository pattern, so a short introduction to repositories comes first.
 
-A repository is nothing but a class defined for an entity, with all the operations possible on that specific entity. For example, a repository for an entity Customer, will have basic CRUD operations and any other possible operations related to it. A Repository Pattern can be implemented in Following ways:
+## The Repository pattern
 
-* **One repository per entity (non-generic) :** This type of implementation involves the use of one repository class for each entity. For example, if you have two entities Order and Customer, each entity will have its own repository.
-* **Generic repository:** A generic repository is the one that can be used for all the entities, in other words it can be either used for Order or Customer or any other entity.
+A repository is a class defined for an entity that contains all operations possible on that entity. For example, a repository for a `Customer` entity has the basic CRUD operations and any other operations related to customers. It can be implemented in two ways:
 
-## Unit of Work in the Repository Pattern
+* **One repository per entity (non-generic)** - each entity has its own repository class; `Order` and `Customer` each get one.
+* **Generic repository** - one repository that can be used for any entity, such as `Order`, `Customer` or others.
 
-Unit of Work is referred to as a single transaction that involves multiple operations of insert/update/delete and so on kinds. To say it in simple words, it means that for a specific user action (say registration on a website), all the transactions like insert/update/delete and so on are done in one single transaction, rather then doing multiple database transactions. This means, one unit of work here involves insert/update/delete operations, all in one single transaction.
+## Unit of Work in the Repository pattern
+
+A unit of work is a single transaction that covers multiple insert, update and delete operations. In simple words: for a specific user action (say, registering on a website), all the inserts, updates and deletes are done in one transaction instead of several separate database transactions.
+
+## Project structure
+
+| Project | Responsibility |
+|---|---|
+| `GHLearning.EasyUnitOfWork` | `IUnitOfWork` / `UnitOfWork`, `IMySqlConnectionFactory`, connection options |
+| `GHLearning.EasyUnitOfWork.Repositories` | `ITodoRepository` / `TodoRepository` (Dapper) |
+| `GHLearning.EasyUnitOfWork.Services` | One service per use case: add, get by id, query, update, update with rollback |
+| `GHLearning.EasyUnitOfWork.WebApi` | `TodosController`, `Program.cs` |
+| `tests/*` | Unit of work and service tests |
+
+## Endpoints
+
+| Method | Path | Description |
+|---|---|---|
+| `POST` | `/api/Todos/Add` | Add a todo |
+| `GET` | `/api/Todos/{id}` | Get a todo |
+| `PATCH` | `/api/Todos/{id}` | Update a todo in a committed unit of work |
+| `PATCH` | `/api/Todos/{id}/Rollback` | Update and then roll back the unit of work |
+
+## Getting started
+
+Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and MySQL (connection settings in `appsettings.json`).
+
+```bash
+dotnet build
+dotnet test
+dotnet run --project src/GHLearning.EasyUnitOfWork.WebApi
+```
+
+## For AI agents
+
+See [AGENTS.md](AGENTS.md) for repository conventions and commands.
