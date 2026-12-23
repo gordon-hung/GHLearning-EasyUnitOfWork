@@ -1,6 +1,6 @@
-# ghlearning-easyunitofwork
+# ghlearning-unitofwork-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-easyunitofwork/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easyunitofwork/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easyunitofwork)
+[![.NET](https://github.com/gordon-hung/ghlearning-unitofwork-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-unitofwork-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-unitofwork-sample)
 
 [English](README.md) | **繁體中文**
 
@@ -23,10 +23,10 @@ Repository 是為某個實體定義的類別，包含該實體所有可能的操
 
 | 專案 | 職責 |
 |---|---|
-| `GHLearning.EasyUnitOfWork` | `IUnitOfWork`／`UnitOfWork`、`IMySqlConnectionFactory`、連線設定 |
-| `GHLearning.EasyUnitOfWork.Repositories` | `ITodoRepository`／`TodoRepository`（Dapper） |
-| `GHLearning.EasyUnitOfWork.Services` | 每個用例一個服務：新增、依 id 取得、查詢、更新、更新後回滾 |
-| `GHLearning.EasyUnitOfWork.WebApi` | `TodosController`、`Program.cs` |
+| `GHLearning.UnitOfWorkSample` | `IUnitOfWork`／`UnitOfWork`、`IMySqlConnectionFactory`、連線設定 |
+| `GHLearning.UnitOfWorkSample.Repositories` | `ITodoRepository`／`TodoRepository`（Dapper） |
+| `GHLearning.UnitOfWorkSample.Services` | 每個用例一個服務：新增、依 id 取得、查詢、更新、更新後回滾 |
+| `GHLearning.UnitOfWorkSample.WebApi` | `TodosController`、`Program.cs` |
 | `tests/*` | Unit of Work 與服務測試 |
 
 ## 端點
@@ -45,7 +45,7 @@ Repository 是為某個實體定義的類別，包含該實體所有可能的操
 ```bash
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.EasyUnitOfWork.WebApi
+dotnet run --project src/GHLearning.UnitOfWorkSample.WebApi
 ```
 
 ## 給 AI agent

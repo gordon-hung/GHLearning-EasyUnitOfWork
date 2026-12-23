@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Dapper.ColumnMapper" Version="1.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GHLearning.UnitOfWorkSample\GHLearning.UnitOfWorkSample.csproj" />
+  </ItemGroup>
+
+</Project>

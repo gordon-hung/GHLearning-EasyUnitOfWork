@@ -1,8 +1,0 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-  <ItemGroup>
-    <ProjectReference Include="..\GHLearning.EasyUnitOfWork.Repositories\GHLearning.EasyUnitOfWork.Repositories.csproj" />
-    <ProjectReference Include="..\GHLearning.EasyUnitOfWork\GHLearning.EasyUnitOfWork.csproj" />
-  </ItemGroup>
-
-</Project>

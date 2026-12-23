@@ -1,6 +1,6 @@
-# ghlearning-easyunitofwork
+# ghlearning-unitofwork-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-easyunitofwork/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easyunitofwork/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easyunitofwork)
+[![.NET](https://github.com/gordon-hung/ghlearning-unitofwork-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-unitofwork-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-unitofwork-sample)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -23,10 +23,10 @@ A unit of work is a single transaction that covers multiple insert, update and d
 
 | Project | Responsibility |
 |---|---|
-| `GHLearning.EasyUnitOfWork` | `IUnitOfWork` / `UnitOfWork`, `IMySqlConnectionFactory`, connection options |
-| `GHLearning.EasyUnitOfWork.Repositories` | `ITodoRepository` / `TodoRepository` (Dapper) |
-| `GHLearning.EasyUnitOfWork.Services` | One service per use case: add, get by id, query, update, update with rollback |
-| `GHLearning.EasyUnitOfWork.WebApi` | `TodosController`, `Program.cs` |
+| `GHLearning.UnitOfWorkSample` | `IUnitOfWork` / `UnitOfWork`, `IMySqlConnectionFactory`, connection options |
+| `GHLearning.UnitOfWorkSample.Repositories` | `ITodoRepository` / `TodoRepository` (Dapper) |
+| `GHLearning.UnitOfWorkSample.Services` | One service per use case: add, get by id, query, update, update with rollback |
+| `GHLearning.UnitOfWorkSample.WebApi` | `TodosController`, `Program.cs` |
 | `tests/*` | Unit of work and service tests |
 
 ## Endpoints
@@ -45,7 +45,7 @@ Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and MySQL (c
 ```bash
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.EasyUnitOfWork.WebApi
+dotnet run --project src/GHLearning.UnitOfWorkSample.WebApi
 ```
 
 ## For AI agents
