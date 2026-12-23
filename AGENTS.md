@@ -24,7 +24,9 @@ The README explains what this sample demonstrates, how it is organised and how t
   - `src/GHLearning.UnitOfWorkSample.Services/GHLearning.UnitOfWorkSample.Services.csproj` (library/app)
   - `src/GHLearning.UnitOfWorkSample.WebApi/GHLearning.UnitOfWorkSample.WebApi.csproj` (web)
   - `src/GHLearning.UnitOfWorkSample/GHLearning.UnitOfWorkSample.csproj` (library/app)
+  - `tests/GHLearning.UnitOfWorkSample.RepositoryTests/GHLearning.UnitOfWorkSample.RepositoryTests.csproj` (tests)
   - `tests/GHLearning.UnitOfWorkSample.ServiceTests/GHLearning.UnitOfWorkSample.ServiceTests.csproj` (tests)
+  - `tests/GHLearning.UnitOfWorkSample.WebApiTests/GHLearning.UnitOfWorkSample.WebApiTests.csproj` (tests)
   - `tests/GHLearning.UnitOfWorkSampleTests/GHLearning.UnitOfWorkSampleTests.csproj` (tests)
 
 ## Build and test
@@ -42,5 +44,6 @@ CI runs on GitHub Actions: `.github/workflows/dotnet.yml`. Keep the `dotnet-vers
 - Follow the existing code style and `.editorconfig` (when present). Match the surrounding code before introducing new patterns.
 - Async methods end with `Async`; interfaces start with `I`; prefer constructor injection.
 - Tests use xUnit + NSubstitute. Do not introduce other test or mocking frameworks (NUnit, MSTest, Moq, FakeItEasy). Add or update tests together with behaviour changes.
+- Tests must never contact a real service. `tests/Shared/SqliteTodoDatabase.cs` replaces MySQL with an in-memory SQLite database, so keep the SQL in repositories valid for both. Keep coverage at 80% or higher.
 - Values in `appsettings*.json` are local development samples. Never commit real secrets, tokens or connection strings.
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`, `ci:`).

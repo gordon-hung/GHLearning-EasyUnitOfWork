@@ -27,7 +27,7 @@ internal class TodoRepository(
 			{
 				title = param.Title,
 				description = param.Description,
-				currenttime = timeProvider.GetUtcNow().UtcDateTime
+				currentTime = timeProvider.GetUtcNow().UtcDateTime
 			}, unitOfWork.Transaction)
 		.ConfigureAwait(false);
 

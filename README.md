@@ -27,7 +27,7 @@ A unit of work is a single transaction that covers multiple insert, update and d
 | `GHLearning.UnitOfWorkSample.Repositories` | `ITodoRepository` / `TodoRepository` (Dapper) |
 | `GHLearning.UnitOfWorkSample.Services` | One service per use case: add, get by id, query, update, update with rollback |
 | `GHLearning.UnitOfWorkSample.WebApi` | `TodosController`, `Program.cs` |
-| `tests/*` | Unit of work and service tests |
+| `tests/*` | Unit of work, repository, service and Web API tests; they use an in-memory SQLite database, so MySQL is not needed |
 
 ## Endpoints
 

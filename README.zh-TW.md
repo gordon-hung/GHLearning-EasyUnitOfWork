@@ -27,7 +27,7 @@ Repository 是為某個實體定義的類別，包含該實體所有可能的操
 | `GHLearning.UnitOfWorkSample.Repositories` | `ITodoRepository`／`TodoRepository`（Dapper） |
 | `GHLearning.UnitOfWorkSample.Services` | 每個用例一個服務：新增、依 id 取得、查詢、更新、更新後回滾 |
 | `GHLearning.UnitOfWorkSample.WebApi` | `TodosController`、`Program.cs` |
-| `tests/*` | Unit of Work 與服務測試 |
+| `tests/*` | Unit of Work、Repository、服務與 Web API 測試；使用記憶體 SQLite，不需要 MySQL |
 
 ## 端點
 
