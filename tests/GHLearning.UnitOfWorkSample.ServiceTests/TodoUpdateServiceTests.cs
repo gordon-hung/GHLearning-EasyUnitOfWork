@@ -39,25 +39,23 @@ public class TodoUpdateServiceTests
 	}
 
 	[Fact]
-	public async Task CommandAsync_DoesNotStartTransaction_WhenTodoDoesNotExist()
+	public async Task CommandAsync_ReturnsNullWithoutTransaction_WhenTodoDoesNotExist()
 	{
 		_repository.GetByIdAsync(1, Arg.Any<CancellationToken>()).Returns((TodoDto?)null);
 
-		await Assert.ThrowsAsync<ArgumentNullException>(
-			() => _service.CommandAsync(new TodoUpdateRequest(1, "新標題", "新描述")).AsTask());
+		Assert.Null(await _service.CommandAsync(new TodoUpdateRequest(1, "新標題", "新描述")));
 
 		await _unitOfWork.DidNotReceive().BeginTransactionAsync(Arg.Any<CancellationToken>());
 	}
 
 	[Fact]
-	public async Task CommandAsync_RollsBack_WhenTodoDisappearsDuringUpdate()
+	public async Task CommandAsync_RollsBackAndReturnsNull_WhenTodoDisappearsDuringUpdate()
 	{
 		_repository.GetByIdAsync(1, Arg.Any<CancellationToken>()).Returns(
 			new TodoDto(1, "舊標題", "舊描述", _now, _now),
 			(TodoDto?)null);
 
-		await Assert.ThrowsAsync<ArgumentNullException>(
-			() => _service.CommandAsync(new TodoUpdateRequest(1, "新標題", "新描述")).AsTask());
+		Assert.Null(await _service.CommandAsync(new TodoUpdateRequest(1, "新標題", "新描述")));
 
 		await _unitOfWork.Received(1).RollbackAsync(Arg.Any<CancellationToken>());
 		await _unitOfWork.DidNotReceive().CommitAsync(Arg.Any<CancellationToken>());

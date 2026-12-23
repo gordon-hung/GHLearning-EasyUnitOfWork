@@ -1,6 +1,6 @@
 # ghlearning-unitofwork-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-unitofwork-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-unitofwork-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-unitofwork-sample)
+[![.NET](https://github.com/gordon-hung/ghlearning-unitofwork-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-unitofwork-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-unitofwork-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-unitofwork-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-unitofwork-sample)
 
 [English](README.md) | **繁體中文**
 
@@ -35,8 +35,8 @@ Repository 是為某個實體定義的類別，包含該實體所有可能的操
 |---|---|---|
 | `POST` | `/api/Todos/Add` | 新增待辦事項 |
 | `GET` | `/api/Todos/{id}` | 取得待辦事項 |
-| `PATCH` | `/api/Todos/{id}` | 在提交的工作單元中更新待辦事項 |
-| `PATCH` | `/api/Todos/{id}/Rollback` | 更新後回滾工作單元 |
+| `PATCH` | `/api/Todos/{id}` | 在提交的工作單元中更新待辦事項；不存在時回傳 `404` |
+| `PATCH` | `/api/Todos/{id}/Rollback` | 更新後回滾工作單元；不存在時回傳 `404` |
 
 ## 快速開始
 

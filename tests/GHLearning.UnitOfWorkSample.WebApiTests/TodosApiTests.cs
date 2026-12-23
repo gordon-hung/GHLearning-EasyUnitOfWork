@@ -79,6 +79,19 @@ public sealed class TodosApiTests : IDisposable
 		Assert.Equal(["舊標題"], _factory.Database.ReadTitles());
 	}
 
+	[Theory]
+	[InlineData("/api/todos/99")]
+	[InlineData("/api/todos/99/rollback")]
+	public async Task Update_ReturnsNotFound_WhenTodoDoesNotExist(string path)
+	{
+		_factory.Database.Insert("舊標題", "舊描述", "2026-01-02 03:04:05");
+
+		var response = await _client.PatchAsJsonAsync(path, new { title = "新標題", description = "新描述" });
+
+		Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+		Assert.Equal(["舊標題"], _factory.Database.ReadTitles());
+	}
+
 	[Fact]
 	public async Task QueryService_ReturnsAllTodos()
 	{

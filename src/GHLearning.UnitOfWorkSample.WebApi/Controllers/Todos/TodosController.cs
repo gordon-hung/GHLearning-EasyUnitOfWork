@@ -24,22 +24,30 @@ public class TodosController : ControllerBase
 		=> service.GetAsync(new TodoGetByIdRequest(id), HttpContext.RequestAborted);
 
 	[HttpPatch("{id}")]
-	public ValueTask<TodoUpdateResponse> UpdateAsync(
+	[ProducesResponseType<TodoUpdateResponse>(StatusCodes.Status200OK)]
+	[ProducesResponseType(StatusCodes.Status404NotFound)]
+	public async Task<ActionResult<TodoUpdateResponse>> UpdateAsync(
 		[FromServices] ITodoUpdateService service,
 		int id,
 		[FromBody] TodoUpdateViewModel source)
-		=> service.CommandAsync(new TodoUpdateRequest(
+		=> await service.CommandAsync(new TodoUpdateRequest(
 			Id: id,
 			Title: source.Title,
-			Description: source.Description), HttpContext.RequestAborted);
+			Description: source.Description), HttpContext.RequestAborted).ConfigureAwait(false) is { } response
+			? response
+			: NotFound();
 
 	[HttpPatch("{id}/Rollback")]
-	public ValueTask<TodoUpdateRollbackResponse> UpdateRollbackAsync(
+	[ProducesResponseType<TodoUpdateRollbackResponse>(StatusCodes.Status200OK)]
+	[ProducesResponseType(StatusCodes.Status404NotFound)]
+	public async Task<ActionResult<TodoUpdateRollbackResponse>> UpdateRollbackAsync(
 		[FromServices] ITodoUpdateRollbackService service,
 		int id,
 		[FromBody] TodoUpdateRollbackViewModel source)
-		=> service.CommandAsync(new TodoUpdateRollbackRequest(
+		=> await service.CommandAsync(new TodoUpdateRollbackRequest(
 			Id: id,
 			Title: source.Title,
-			Description: source.Description), HttpContext.RequestAborted);
+			Description: source.Description), HttpContext.RequestAborted).ConfigureAwait(false) is { } response
+			? response
+			: NotFound();
 }

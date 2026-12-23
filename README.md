@@ -1,6 +1,6 @@
 # ghlearning-unitofwork-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-unitofwork-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-unitofwork-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-unitofwork-sample)
+[![.NET](https://github.com/gordon-hung/ghlearning-unitofwork-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-unitofwork-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-unitofwork-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-unitofwork-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-unitofwork-sample)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -35,8 +35,8 @@ A unit of work is a single transaction that covers multiple insert, update and d
 |---|---|---|
 | `POST` | `/api/Todos/Add` | Add a todo |
 | `GET` | `/api/Todos/{id}` | Get a todo |
-| `PATCH` | `/api/Todos/{id}` | Update a todo in a committed unit of work |
-| `PATCH` | `/api/Todos/{id}/Rollback` | Update and then roll back the unit of work |
+| `PATCH` | `/api/Todos/{id}` | Update a todo in a committed unit of work; `404` when the todo does not exist |
+| `PATCH` | `/api/Todos/{id}/Rollback` | Update and then roll back the unit of work; `404` when the todo does not exist |
 
 ## Getting started
 

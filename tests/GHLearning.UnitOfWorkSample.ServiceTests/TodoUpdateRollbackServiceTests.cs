@@ -36,12 +36,11 @@ public class TodoUpdateRollbackServiceTests
 	}
 
 	[Fact]
-	public async Task CommandAsync_DoesNotStartTransaction_WhenTodoDoesNotExist()
+	public async Task CommandAsync_ReturnsNullWithoutTransaction_WhenTodoDoesNotExist()
 	{
 		_repository.GetByIdAsync(1, Arg.Any<CancellationToken>()).Returns((TodoDto?)null);
 
-		await Assert.ThrowsAsync<ArgumentNullException>(
-			() => _service.CommandAsync(new TodoUpdateRollbackRequest(1, "新標題", "新描述")).AsTask());
+		Assert.Null(await _service.CommandAsync(new TodoUpdateRollbackRequest(1, "新標題", "新描述")));
 
 		await _unitOfWork.DidNotReceive().BeginTransactionAsync(Arg.Any<CancellationToken>());
 	}

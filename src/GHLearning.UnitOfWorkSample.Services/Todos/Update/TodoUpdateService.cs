@@ -9,11 +9,12 @@ internal class TodoUpdateService(
 	IUnitOfWork unitOfWork,
 	ITodoRepository repository) : ITodoUpdateService
 {
-	public async ValueTask<TodoUpdateResponse> CommandAsync(TodoUpdateRequest request, CancellationToken cancellationToken = default)
+	public async ValueTask<TodoUpdateResponse?> CommandAsync(TodoUpdateRequest request, CancellationToken cancellationToken = default)
 	{
-		_ = await repository.GetByIdAsync(request.Id, cancellationToken)
-			.ConfigureAwait(false)
-			?? throw new ArgumentNullException(request.Id.ToString());
+		if (await repository.GetByIdAsync(request.Id, cancellationToken).ConfigureAwait(false) is null)
+		{
+			return null;
+		}
 
 		await unitOfWork.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
 
@@ -27,8 +28,14 @@ internal class TodoUpdateService(
 			), cancellationToken).ConfigureAwait(false);
 
 			var doto = await repository.GetByIdAsync(request.Id, cancellationToken)
-				.ConfigureAwait(false)
-				?? throw new ArgumentNullException(request.Id.ToString());
+				.ConfigureAwait(false);
+
+			if (doto is null)
+			{
+				// Deleted by someone else after the first check.
+				await unitOfWork.RollbackAsync(cancellationToken).ConfigureAwait(false);
+				return null;
+			}
 
 			await unitOfWork.CommitAsync(cancellationToken).ConfigureAwait(false);
 

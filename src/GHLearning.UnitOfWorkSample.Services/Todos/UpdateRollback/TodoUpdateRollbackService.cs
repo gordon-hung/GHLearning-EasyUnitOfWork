@@ -8,11 +8,12 @@ internal class TodoUpdateRollbackService(
 	IUnitOfWork unitOfWork,
 	ITodoRepository repository) : ITodoUpdateRollbackService
 {
-	public async ValueTask<TodoUpdateRollbackResponse> CommandAsync(TodoUpdateRollbackRequest request, CancellationToken cancellationToken = default)
+	public async ValueTask<TodoUpdateRollbackResponse?> CommandAsync(TodoUpdateRollbackRequest request, CancellationToken cancellationToken = default)
 	{
-		_ = await repository.GetByIdAsync(request.Id, cancellationToken)
-			.ConfigureAwait(false)
-			?? throw new ArgumentNullException(request.Id.ToString());
+		if (await repository.GetByIdAsync(request.Id, cancellationToken).ConfigureAwait(false) is null)
+		{
+			return null;
+		}
 
 		await unitOfWork.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
 

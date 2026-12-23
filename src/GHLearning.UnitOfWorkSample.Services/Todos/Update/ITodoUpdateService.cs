@@ -2,5 +2,5 @@
 
 public interface ITodoUpdateService
 {
-    ValueTask<TodoUpdateResponse> CommandAsync(TodoUpdateRequest request, CancellationToken cancellationToken = default);
+    ValueTask<TodoUpdateResponse?> CommandAsync(TodoUpdateRequest request, CancellationToken cancellationToken = default);
 }
