@@ -34,7 +34,7 @@ A unit of work is a single transaction that covers multiple insert, update and d
 | Method | Path | Description |
 |---|---|---|
 | `POST` | `/api/Todos/Add` | Add a todo |
-| `GET` | `/api/Todos/{id}` | Get a todo |
+| `GET` | `/api/Todos/{id}` | Get a todo; `404` when the todo does not exist |
 | `PATCH` | `/api/Todos/{id}` | Update a todo in a committed unit of work; `404` when the todo does not exist |
 | `PATCH` | `/api/Todos/{id}/Rollback` | Update and then roll back the unit of work; `404` when the todo does not exist |
 

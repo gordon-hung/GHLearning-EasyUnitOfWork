@@ -46,11 +46,11 @@ public sealed class TodosApiTests : IDisposable
 	}
 
 	[Fact]
-	public async Task GetById_ReturnsNoContent_WhenTodoDoesNotExist()
+	public async Task GetById_ReturnsNotFound_WhenTodoDoesNotExist()
 	{
 		var response = await _client.GetAsync("/api/todos/99");
 
-		Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+		Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
 	}
 
 	[Fact]

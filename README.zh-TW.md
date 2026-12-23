@@ -34,7 +34,7 @@ Repository 是為某個實體定義的類別，包含該實體所有可能的操
 | 方法 | 路徑 | 說明 |
 |---|---|---|
 | `POST` | `/api/Todos/Add` | 新增待辦事項 |
-| `GET` | `/api/Todos/{id}` | 取得待辦事項 |
+| `GET` | `/api/Todos/{id}` | 取得待辦事項；不存在時回傳 `404` |
 | `PATCH` | `/api/Todos/{id}` | 在提交的工作單元中更新待辦事項；不存在時回傳 `404` |
 | `PATCH` | `/api/Todos/{id}/Rollback` | 更新後回滾工作單元；不存在時回傳 `404` |
 

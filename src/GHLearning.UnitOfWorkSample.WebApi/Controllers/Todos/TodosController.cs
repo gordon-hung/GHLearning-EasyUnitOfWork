@@ -18,10 +18,14 @@ public class TodosController : ControllerBase
 		=> service.CommandAsync(request, HttpContext.RequestAborted);
 
 	[HttpGet("{id}")]
-	public ValueTask<TodoGetByIdResponse?> GetByIdAsync(
+	[ProducesResponseType<TodoGetByIdResponse>(StatusCodes.Status200OK)]
+	[ProducesResponseType(StatusCodes.Status404NotFound)]
+	public async Task<ActionResult<TodoGetByIdResponse>> GetByIdAsync(
 		[FromServices] ITodoGetByIdService service,
 		int id)
-		=> service.GetAsync(new TodoGetByIdRequest(id), HttpContext.RequestAborted);
+		=> await service.GetAsync(new TodoGetByIdRequest(id), HttpContext.RequestAborted).ConfigureAwait(false) is { } response
+			? response
+			: NotFound();
 
 	[HttpPatch("{id}")]
 	[ProducesResponseType<TodoUpdateResponse>(StatusCodes.Status200OK)]
